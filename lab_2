@@ -1,0 +1,59 @@
+//java packages
+package progress.lab_2; 
+import java.util.scanner;
+
+abstract class Vehicle{
+    abstact void register();
+    abstract list_vehicles();
+    abstract void dispatch();
+}
+ class vehicle_management extends Vehicles{
+string vehicle_name,vehicle_model,vehicle_color,vehicle_type;
+int veehicle_quantity,vehicle_price;
+    // method to register a vehicle
+    void register()
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter vehicle name: ");
+        vehicle_name = sc.nextLine();
+        System.out.println("Enter vehicle model: ");
+        vehicle_model = sc.nextLine();
+        System.out.println("Enter vehicle color: ");
+        vehicle_color = sc.nextLine();
+        System.out.println("Enter vehicle type: ");
+        vehicle_type = sc.nextLine();
+        System.out.println("Enter vehicle quantity: ");
+        vehicle_quantity = sc.nextInt();
+        System.out.println("Enter vehicle price: ");
+        vehicle_price = sc.nextInt();
+    }
+    void list_vehicles()
+    {
+        System.out.println("Vehicle Name: " + vehicle_name);
+        System.out.println("Vehicle Model: " + vehicle_model);
+        System.out.println("Vehicle Color: " + vehicle_color);
+        System.out.println("Vehicle Type: " + vehicle_type);
+        System.out.println("Vehicle Quantity: " + vehicle_quantity);
+        System.out.println("Vehicle Price: " + vehicle_price);
+    }
+    void dispatch()
+    {
+        if(vehicle_quantity > 0)
+        {
+            vehicle_quantity--;
+            System.out.println("Vehicle dispatched successfully.");
+        }
+        else
+        {
+            System.out.println("Vehicle not available.");
+        }
+    }
+    public static void main(String[] args)
+    {
+        vehicle_management vm = new vehicle_management();
+        vm.register();
+        vm.list_vehicles();
+        vm.dispatch();
+        vm.list_vehicles();
+    }
+ }
