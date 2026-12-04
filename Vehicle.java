@@ -1,15 +1,15 @@
 //java packages
-package progress.lab_2; 
-import java.util.scanner;
+//package progress.lab_2; 
+import java.util.Scanner;
 
 abstract class Vehicle{
-    abstact void register();
-    abstract list_vehicles();
+    abstract void register();
+    abstract void list_vehicles();
     abstract void dispatch();
 }
- class vehicle_management extends Vehicles{
-string vehicle_name,vehicle_model,vehicle_color,vehicle_type;
-int veehicle_quantity,vehicle_price;
+ class vehicle_management extends Vehicle{
+String vehicle_name,vehicle_model,vehicle_color,vehicle_type;
+int vehicle_quantity,vehicle_price;
     // method to register a vehicle
     void register()
     {

@@ -175,8 +175,6 @@
 //      System.out.println(sb.length());
 //    }
 // }
-<<<<<<< HEAD
-=======
 
 // ToString Method of String class
 // public class Strings {
