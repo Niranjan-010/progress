@@ -14,14 +14,14 @@ int vehicle_quantity,vehicle_price;
     void register()
     {
         Scanner sc = new Scanner(System.in);
-        System.out.println("Enter vehicle name: ");
-        vehicle_name = sc.nextLine();
+        System.out.println("Enter vehicle type: ");
+        vehicle_type = sc.nextLine();
         System.out.println("Enter vehicle model: ");
         vehicle_model = sc.nextLine();
         System.out.println("Enter vehicle color: ");
         vehicle_color = sc.nextLine();
-        System.out.println("Enter vehicle type: ");
-        vehicle_type = sc.nextLine();
+        System.out.println("Enter vehicle name: ");
+        vehicle_name = sc.nextLine();
         System.out.println("Enter vehicle quantity: ");
         vehicle_quantity = sc.nextInt();
         System.out.println("Enter vehicle price: ");
@@ -29,10 +29,10 @@ int vehicle_quantity,vehicle_price;
     }
     void list_vehicles()
     {
-        System.out.println("Vehicle Name: " + vehicle_name);
+        System.out.println("Vehicle Type: " + vehicle_type);
         System.out.println("Vehicle Model: " + vehicle_model);
         System.out.println("Vehicle Color: " + vehicle_color);
-        System.out.println("Vehicle Type: " + vehicle_type);
+        System.out.println("Vehicle Name: " + vehicle_name);
         System.out.println("Vehicle Quantity: " + vehicle_quantity);
         System.out.println("Vehicle Price: " + vehicle_price);
     }
@@ -51,9 +51,22 @@ int vehicle_quantity,vehicle_price;
     public static void main(String[] args)
     {
         vehicle_management vm = new vehicle_management();
-        vm.register();
-        vm.list_vehicles();
-        vm.dispatch();
-        vm.list_vehicles();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter command (register/list/dispatch): ");
+        String choice = sc.nextLine();
+        switch (choice) 
+        {
+            case "register":
+                vm.register();
+                break;
+            case "list":
+                vm.list_vehicles();
+                break;
+            case "dispatch":
+                vm.dispatch();
+                break;
+            default:
+                System.out.println("Invalid command.");
+        }
     }
  }
